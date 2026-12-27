@@ -153,7 +153,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--orange);margin:4px 0
 .plist .tog{all:unset;cursor:pointer;padding:9px 0}.plist .tog i{display:block}.plist .tog:focus-visible{outline:3px solid var(--orange);border-radius:8px}
 .mini{display:block;font-size:15px;font-weight:500;margin-top:14px}#ruleNote{font-size:15px;margin-top:12px}
 .mile{display:flex;flex-wrap:wrap;gap:8px 20px;flex:1}.mile li{font-size:15px;font-weight:500;display:flex;gap:8px;align-items:center}
-.mile li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--slate)}.mile .d::before{background:var(--blue);border-color:var(--blue)}
+.mile li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--slate)}.mile .d::before{background:var(--blue);border-color:var(--blue)}
 .app .note{margin-top:14px}
 .points button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;padding:20px 0;cursor:pointer}
 .points button:last-child{border-bottom:1px solid var(--line)}
@@ -209,3 +209,6 @@ footer{background:var(--deep);color:#fff;padding:64px max(5vw,20px) 40px}
 .node b{font-size:15px}.node em{font-size:13px}.node.gate span{width:88px;height:88px;border-radius:26px}.node span{width:48px;height:48px;margin:20px 0}.rail{top:42px}.guest{top:32px}
 .tally>div{grid-template-columns:116px 1fr 2ch;gap:10px;font-size:15px}.paths a{padding:14px 16px}.paths b{font-size:18px}.paths span{font-size:15px;line-height:1.4}.beat dl{gap:14px}.beat dt{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(max-width:600px){.tile[data-r=fast]{flex-wrap:wrap}.mile{flex:1 0 100%}}
+#demoForm[hidden]{display:none}

@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),all=(q,r=document)=>[...r.querySelectorAll
 
 /* nav */
 const nav=$('nav'),menu=$('menu'),burger=$('burger'),hero=$('top');
-const paint=()=>nav.classList.toggle('solid',hero.getBoundingClientRect().bottom<(innerWidth<=860&&!document.documentElement.classList.contains('nogl')?innerHeight*.7:nav.offsetHeight+10)||menu.classList.contains('open'));
+const paint=()=>nav.classList.toggle('solid',hero.getBoundingClientRect().bottom<(innerWidth<=860&&!document.documentElement.classList.contains('nogl')?innerHeight*.7:nav.offsetHeight+10)||(innerWidth>860&&document.querySelector(".paths").getBoundingClientRect().top<nav.offsetHeight+8)||menu.classList.contains('open'));
 addEventListener('scroll',paint,{passive:true});
 const shut=o=>{menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);paint()};
 burger.onclick=()=>shut(!menu.classList.contains('open'));menu.onclick=()=>shut(false);addEventListener('keydown',e=>e.key==='Escape'&&shut(false));paint();
