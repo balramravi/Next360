@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next360 · The Model Resort</title>
+<meta name="claude:search" content="Marketing homepage for Next360, an orchestration layer for casino resorts. A 3D model resort comes apart and rebuilds as you scroll, followed by a provider and channel switchboard, a responsible gaming check simulator, an operator dashboard and a demo form. Cobalt blue, white and navy with one orange dot that stands for the guest.">
+<meta name="description" content="One layer. Every provider. Total control. The orchestration layer for the modern casino resort.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Next360 home"><img class="on-blue" src="assets/logo-white.svg" alt="" width="151" height="48"><img class="on-white" src="assets/logo-full-color.svg" alt="" width="151" height="48"></a>
+  <nav id="menu" aria-label="Main">
+    <a href="#platform">Platform</a><a href="#operators">For operators</a><a href="#suppliers">For suppliers</a><a href="#control">Responsible gaming</a>
+  </nav>
+  <a class="btn small" href="#demo">Book a demo</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+<div class="story" id="story">
+  <div class="pinwrap"><div class="stage" id="stage"><canvas id="gl" aria-hidden="true"></canvas><div id="labels"></div></div></div>
+
+  <section class="hero" id="top" data-state="0">
+    <div class="copy">
+      <p class="eyebrow">A unique orchestration layer</p>
+      <h1>One layer.<br>Every provider.<br>Total control.</h1>
+      <p class="lead">The orchestration layer for the modern casino resort.</p>
+      <p class="row"><a class="btn white" href="#demo">Book a demo</a><a class="more" href="#platform">See how it works</a></p>
+    </div>
+    <div class="paths">
+      <a href="#operators" data-role="Operator"><b>I run a resort</b><span>Connect every provider without the lock-in.</span></a>
+      <a href="#suppliers" data-role="Supplier"><b>I build gaming systems</b><span>Extend your system. Don't replace it.</span></a>
+    </div>
+  </section>
+
+  <section class="beat white" data-state="1">
+    <div class="copy">
+      <p class="eyebrow">The problem</p>
+      <h2>A patchwork of disconnected vendors.</h2>
+      <p>Every way a guest pays or plays runs on its own connection. None of them share what they know.</p>
+      <ul class="names"><li>ACH</li><li>Cage cash</li><li>ATMs</li><li>Markers and credit</li><li>Cashless wallet</li><li>Kiosks</li><li>Sportsbook</li><li>Hotel and POS</li></ul>
+      <p class="stat">Often 8+ vendors. 8+ integrations. <mark>0 shared view of the patron.</mark></p>
+    </div>
+  </section>
+
+  <section class="beat fog" data-state="2">
+    <div class="copy">
+      <p class="eyebrow">The market's answer</p>
+      <h2>Bundling = lock-in.</h2>
+      <dl><div><dt>CMS vendor</dt><dd>Player data, loyalty, insights.</dd></div><div><dt>Payment stack vendor</dt><dd>Cashless, credit, funding.</dd></div></dl>
+      <p>Sometimes one and the same company.</p>
+      <p class="stat">Whoever controls the CMS and the payment stack controls your leverage, roadmap and pricing.</p>
+    </div>
+  </section>
+
+  <section class="beat navy" data-state="3">
+    <div class="copy">
+      <p class="eyebrow">The third option</p>
+      <h2>One layer between your systems and your guests.</h2>
+      <p class="phone-only">Above it: patrons, properties, every channel and operator teams. Below it: CMS, payment providers, KYC / AML, loyalty, PMS / POS, data and AI.</p>
+      <p class="stat">Not a processor. Not a wallet. Never holds funds.</p>
+    </div>
+  </section>
+</div>
+
+<section class="band" id="platform">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">How it works</p><h2>Integrate once. Live everywhere.</h2></div>
+    <p>Every provider connects through open APIs, once, then serves every channel across the property. Add providers and switch channels to see it.</p></div>
+    <div class="board" id="board">
+      <svg id="wires" aria-hidden="true"></svg>
+      <div class="col" id="provs" role="group" aria-label="Providers"></div>
+      <div class="core"><img src="assets/mark-reverse.svg" alt="" width="64" height="64"><b>Next360</b><span id="coreNote"></span></div>
+      <div class="col" id="chans" role="group" aria-label="Channels"></div>
+    </div>
+    <div class="tally" aria-live="polite">
+      <div><span>One by one</span><div class="bar"><i id="barA"></i></div><b id="numA"></b></div>
+      <div><span>Through Next360</span><div class="bar"><i id="barB" class="blue"></i></div><b id="numB"></b></div>
+      <p>Provider integrations needed for what is switched on above. One by one counts one for each provider in each channel.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Connect.</h3><p>A provider integrates with Next360 once.</p></li>
+      <li><h3>Orchestrate.</h3><p>You choose where it runs and which rules apply.</p></li>
+      <li><h3>Experience.</h3><p>Guests get it in every channel you switch on.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band peach" id="control">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Built in, not bolted on</p><h2>Control before every transaction.</h2></div>
+    <p>Limits, cool-offs and self-exclusion, enforced before the transaction, on every channel. Change the request and watch where it stops.</p></div>
+
+    <div class="sim" id="sim">
+      <form class="ctl" id="simForm">
+        <div><div class="lab"><label for="amt">Funding request</label><output id="amtOut" for="amt"></output></div><input type="range" id="amt" min="20" max="600" step="20" value="200"></div>
+        <div><label for="chan">Channel</label><select id="chan"><option>Cage</option><option>Floor</option><option>Kiosk</option><option selected>App</option><option>Sportsbook</option><option>Hotel</option></select></div>
+        <fieldset><legend>Patron status</legend>
+          <label><input type="radio" name="st" id="st0" value="ok" checked><span>No restriction</span></label>
+          <label><input type="radio" name="st" id="st1" value="cool"><span>Cool-off</span></label>
+          <label><input type="radio" name="st" id="st2" value="self"><span>Self-excluded</span></label>
+        </fieldset>
+        <button class="btn" type="submit">Send the request</button>
+      </form>
+      <div class="run">
+        <div class="track" id="track">
+          <div class="rail"><i id="fill"></i></div><b class="guest" id="dot"></b>
+          <div class="node" id="n0"><span></span><b>Funding request</b><em id="t0"></em></div>
+          <div class="node gate" id="n1"><span></span><b>Responsible gaming check</b><em id="t1"></em></div>
+          <div class="node" id="n2"><span></span><b>Licensed provider</b><em id="t2"></em></div>
+        </div>
+        <ul class="log" id="log" aria-live="polite"></ul>
+        <p class="note">Sample data. The provider executes the transaction. Next360 checks and routes it.</p>
+      </div>
+    </div>
+
+    <div class="trio">
+      <article class="rg"><h3>Responsible gaming</h3><p>The same limits apply wherever the guest is. This request is counted before it goes anywhere.</p><div id="limits"></div></article>
+      <article class="p360"><h3>Player 360</h3><p>One unified player view that drives real-time funding and risk decisions.</p>
+        <div class="who"><i>AM</i><div><b>Alex M.</b><span>Identity verified</span></div></div>
+        <div class="tags"><span>App</span><span>Hotel</span><span>Floor</span><span>Dining</span></div></article>
+      <article class="ai"><h3>Governed AI</h3><p>Advisory by default. A person signs off on consequential calls, with a full audit trail.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="operators">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">For operators</p><h2>The operator comes out ahead.</h2></div>
+    <a class="btn" href="#demo" data-role="Operator">Book an operator demo</a></div>
+    <div class="ops">
+      <div class="app" id="app" data-focus="view">
+        <div class="bar1"><img src="assets/logo-full-color.svg" alt="Next360" width="126" height="40"><div class="seg" id="props" role="group" aria-label="Property"></div></div>
+        <div class="grid">
+          <section class="tile chart" data-r="view"><header><h4>Requests by hour</h4><b id="tot"></b></header><div class="bars" id="bars"></div><div class="axis"><span>8 am</span><span>12 pm</span><span>4 pm</span><span>8 pm</span></div><div class="tip" id="tip" hidden></div></section>
+          <section class="tile" data-r="own"><header><h4>Providers</h4></header><ul class="plist" id="plist"></ul></section>
+          <section class="tile" data-r="lev"><header><h4>Routing rule</h4></header><label class="mini" for="rule">Send card funding to</label><select id="rule"><option value="split">The mix I set</option><option value="a">Provider A first</option><option value="b">Provider B first</option></select><p id="ruleNote"></p></section>
+          <section class="tile" data-r="fast"><header><h4>Add a provider</h4></header><ol class="mile"><li class="d">Integrated once</li><li class="d">Rules set</li><li id="live">Channels on</li></ol><button class="btn small line" id="addC" type="button">Switch on Provider C</button></section>
+        </div>
+        <p class="note">Sample data. Try the property, provider and rule controls.</p>
+      </div>
+      <div class="points" id="points" role="group" aria-label="Operator benefits">
+        <button type="button" data-r="own"><b>Independence.</b><span>No single vendor holds your payments, insights or CMS hostage.</span></button>
+        <button type="button" data-r="lev"><b>Leverage.</b><span>Partners connect non-exclusively and keep competing for your business.</span></button>
+        <button type="button" data-r="fast"><b>Speed to market.</b><span>Add or swap providers in weeks, not after a year-long integration.</span></button>
+        <button type="button" data-r="view"><b>One secure dashboard.</b><span>Run every property, provider and payment from one place.</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band blue" id="suppliers">
+  <div class="wrap sup">
+    <div>
+      <p class="eyebrow">For CMS and gaming suppliers</p><h2>Extend your system. Don't replace it.</h2>
+      <p class="lead">Next360 sits above your CMS and gives it the payments, intelligence and partner reach to compete with any bundled ecosystem.</p>
+      <ul class="keep"><li>Keeps your platform</li><li>Adds fintech reach</li><li>Deepens operator data</li></ul>
+      <a class="btn white" href="#demo" data-role="Supplier">Talk to us about partnering</a>
+    </div>
+    <div class="stackbox">
+      <div class="stack on" id="stack">
+        <div class="reach"><span>Payments</span><span>Intelligence</span><span>Partner reach</span></div>
+        <div class="layer"><img src="assets/logo-full-color-reverse.svg" alt="Next360" width="189" height="60"></div>
+        <div class="cms"><b>Your CMS</b><span>Unchanged, and still yours.</span></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="lift" role="switch" checked><i></i>Next360 layer</label>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" id="demo">
+  <div class="wrap close">
+    <div>
+      <p class="eyebrow">Connect. Orchestrate. Experience.</p>
+      <h2 class="big">Control payments. <span>Then run the table.<i class="rest" aria-hidden="true"></i></span></h2>
+      <p class="lead">See how Next360 would fit your resort or your system.</p>
+    </div>
+    <div class="card">
+      <form id="demoForm" novalidate>
+        <div><label for="fname">Name</label><input id="fname" name="name" autocomplete="name" required><p class="err" id="e-fname"></p></div>
+        <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="err" id="e-email"></p></div>
+        <div><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required><p class="err" id="e-company"></p></div>
+        <fieldset><legend>I am a</legend><div class="seg3">
+          <label><input type="radio" name="role" id="r0" value="Operator" checked><span>Operator</span></label>
+          <label><input type="radio" name="role" id="r1" value="Supplier"><span>Supplier</span></label>
+          <label><input type="radio" name="role" id="r2" value="Other"><span>Other</span></label></div></fieldset>
+        <button class="btn" type="submit">Book a demo</button>
+        <p class="note">Design preview: this form checks your entries but doesn't send them yet.</p>
+      </form>
+      <div id="done" hidden tabindex="-1"><h3 id="thanks"></h3><p>We'll be in touch to set up your demo.</p><p class="note">Design preview: nothing was sent.</p><button class="btn small line" id="again" type="button">Fill it in again</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft"><div><img src="assets/logo-full-color-reverse.svg" alt="Next360" width="189" height="60"><p>Connect. Orchestrate. Experience.</p></div>
+    <nav aria-label="Footer"><a href="#platform">Platform</a><a href="#operators">For operators</a><a href="#suppliers">For suppliers</a><a href="#control">Responsible gaming</a><a href="#demo">Book a demo</a></nav></div>
+    <div class="legal"><p>Next360 is not a processor or a wallet, and never holds funds.</p><p>© 2026 Next360</p></div>
+  </div>
+</footer>
+
+<script src="assets/three.min.js"></script>
+<script src="scene.js"></script>
+<script src="site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#demoForm input').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- Return to theme picker -->
+<style>
+.n360-home{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(14,14,16,.82);color:#f4f2ee;border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;transition:transform .3s cubic-bezier(.19,1,.22,1),background .2s}
+.n360-home:hover{background:rgba(14,14,16,.95);transform:translateY(-2px)}
+.n360-home:focus-visible{outline:2px solid #7db7ff;outline-offset:3px}
+.n360-home .n360-home-ar{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f4f2ee;color:#0e0e10;font-size:13px}
+.n360-home .n360-home-n{opacity:.55;font-size:12px}
+body footer:last-of-type{padding-bottom:max(76px,env(safe-area-inset-bottom))!important}
+@media (max-width:600px){.n360-home{padding:0;width:44px;height:44px;justify-content:center;gap:0;font-size:0}.n360-home .n360-home-ar{width:26px;height:26px;font-size:14px}.n360-home .n360-home-n{display:none}}
+@media(min-width:601px){.n360-home{left:auto;right:16px}}
+@media print{.n360-home{display:none}}
+</style>
+<a class="n360-home" href="../" aria-label="Back to all themes"><span class="n360-home-ar" aria-hidden="true">←</span>All themes<span class="n360-home-n" aria-hidden="true">· 1/5</span></a>
+</body>
+</html>

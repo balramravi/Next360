@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next360 · One Evening</title>
+<meta name="claude:search" content="Second variation of the Next360 marketing homepage, an orchestration layer for casino resorts. A 3D model of a resort, open at the front, goes from sunset to midnight as you drag a time slider and one guest moves from room to room. Includes doors to open, sliders that will not stay put, a responsible gaming gate, an operator bento grid and a demo form, in apricot, rose, plum and navy.">
+<meta name="description" content="One layer. Every provider. Total control. The orchestration layer for the modern casino resort.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Next360 home"><img src="assets/logo-full-color.svg" alt="" width="132" height="42"></a>
+  <nav id="menu" aria-label="Main"><a href="#platform">Platform</a><a href="#operators">For operators</a><a href="#suppliers">For suppliers</a><a href="#control">Responsible gaming</a></nav>
+  <a class="btn small" href="#demo">Book a demo</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+  <i class="sun" id="sun" aria-hidden="true"></i><div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="copy">
+    <p class="eyebrow">A unique orchestration layer</p>
+    <h1>One layer. Every provider. <br>Total control.</h1>
+    <p class="lead">The orchestration layer for the modern casino resort.</p>
+    <p class="row"><a class="btn" href="#demo">Book a demo</a><a class="btn ghost" href="#platform">See how it works</a></p>
+  </div>
+  <div class="view" id="view"><canvas id="world" role="img" aria-label="A 3D model of a resort with its front open: hotel, kiosks, floor, sportsbook, cage, dining and pool, all standing on one Next360 layer"></canvas><div id="spots"></div></div>
+  <div class="base">
+    <p id="now" aria-live="polite"><b></b><span></span></p>
+    <div class="clock"><label for="hour">Move the evening along</label><input type="range" id="hour" min="0" max="5" step="0.01" value="0"><div class="ticks" aria-hidden="true"><span>4 pm</span><span>6 pm</span><span>8 pm</span><span>10 pm</span><span>Midnight</span></div></div>
+    <img src="assets/logo-full-color-reverse.svg" alt="Next360" width="189" height="60">
+  </div>
+</section>
+
+<div class="paths">
+  <a href="#operators" data-role="Operator"><b>I run a resort</b><span>Connect every provider without the lock-in.</span></a>
+  <a href="#suppliers" data-role="Supplier"><b>I build gaming systems</b><span>Extend your system. Don't replace it.</span></a>
+</div>
+
+<section class="band doorsec">
+  <div class="mid"><p class="eyebrow">The problem</p><h2>A patchwork of disconnected vendors.</h2>
+  <p>Every way a guest pays or plays runs on its own connection. None of them share what they know. Open the doors and ask.</p></div>
+  <div class="doorway"><canvas id="doorsGl" aria-hidden="true"></canvas><div class="doors" id="doors"></div></div>
+  <p class="stat">Often 8+ vendors. 8+ integrations. <b>0 shared view of the patron.</b></p>
+</section>
+
+<section class="band lock">
+  <div class="wrap two">
+    <div><p class="eyebrow">The market's answer</p><h2>Bundling = lock-in.</h2>
+      <p class="duo"><b>CMS vendor.</b> Player data, loyalty, insights.<br><b>Payment stack vendor.</b> Cashless, credit, funding.</p>
+      <p>Sometimes one and the same company.</p>
+      <p class="stat">Whoever controls the CMS and the payment stack controls your leverage, roadmap and pricing.</p></div>
+    <div class="desk" id="desk">
+      <h3>Your settings. Go on, move them.</h3>
+      <div><label for="k0">Leverage</label><input type="range" id="k0" min="0" max="100" value="14"></div>
+      <div><label for="k1">Roadmap</label><input type="range" id="k1" min="0" max="100" value="22"></div>
+      <div><label for="k2">Pricing</label><input type="range" id="k2" min="0" max="100" value="86"></div>
+      <p id="nope" aria-live="polite">Set by your vendor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="third">
+  <div class="mid"><p class="eyebrow">The third option</p><h2>One layer between your systems and your guests.</h2></div>
+  <div class="layer" id="layer"><canvas id="layerGl" role="img" aria-label="Patrons, properties, channels and operator teams stand on one orange slab, the Next360 orchestration layer. Six systems sit below it."></canvas><div id="above" aria-hidden="true"></div><div id="below" role="group" aria-label="Your systems"></div></div>
+  <p class="stat mid">Not a processor. Not a wallet. Never holds funds.</p>
+</section>
+
+<section class="band how" id="platform">
+  <div class="wrap">
+    <div class="mid"><p class="eyebrow">How it works</p><h2>Integrate once. Live everywhere.</h2><p>Every provider connects through open APIs, once, then serves every channel across the property.</p></div>
+    <div class="steps" id="steps" role="group" aria-label="Steps">
+      <button type="button"><b>Connect.</b><span>A provider integrates with Next360 once.</span></button>
+      <button type="button"><b>Orchestrate.</b><span>You choose where it runs and which rules apply.</span></button>
+      <button type="button"><b>Experience.</b><span>Guests get it in every channel you switch on.</span></button>
+    </div>
+    <div class="flow" id="flow" data-step="2">
+      <div class="plug"><b>New provider</b><span id="plugNote"></span></div><i class="cord"></i>
+      <div class="hub"><img src="assets/mark-reverse.svg" alt="Next360" width="72" height="72"></div>
+      <div class="rooms" id="rooms" role="group" aria-label="Channels"></div>
+    </div>
+    <p class="note mid" id="flowNote" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band control" id="control">
+  <div class="wrap">
+    <div class="mid"><p class="eyebrow">Built in, not bolted on</p><h2>Control before every transaction.</h2><p>Every request reaches the same door first. Pick a situation and see whether it opens.</p></div>
+    <div class="chips" id="cases" role="group" aria-label="Situation"></div>
+    <div class="gate" id="gate">
+      <div class="lbl l"><b>Funding request</b><span>$200 from the app</span></div>
+      <div class="lbl r"><b>Licensed provider</b><span id="provNote"></span></div>
+      <canvas id="gateGl" aria-hidden="true"></canvas>
+      <div class="ground"></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+    <dl class="checks" id="checks"></dl>
+    <p class="note mid">Sample data. The licensed provider executes the transaction. Next360 checks and routes it.</p>
+    <div class="trio">
+      <article><h3>Responsible gaming</h3><p>Limits, cool-offs and self-exclusion, enforced before the transaction, on every channel.</p></article>
+      <article><h3>Player 360</h3><p>One unified player view that drives real-time funding and risk decisions.</p></article>
+      <article><h3>Governed AI</h3><p>Advisory by default. A person signs off on consequential calls, with a full audit trail.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band ops" id="operators">
+  <div class="wrap">
+    <div class="mid"><p class="eyebrow">For operators</p><h2>The operator comes out ahead.</h2></div>
+    <div class="bento">
+      <article class="t1"><h3>Independence.</h3><p>No single vendor holds your payments, insights or CMS hostage.</p>
+        <div class="mix"><div id="mixA"><span>Provider A</span><b></b></div><div id="mixB"><span>Provider B</span><b></b></div></div>
+        <label for="mix">You set the mix</label><input type="range" id="mix" min="10" max="90" value="60"></article>
+      <article class="t2"><h3>Leverage.</h3><p>Partners connect non-exclusively and keep competing for your business.</p><div class="pick" id="pick" role="group" aria-label="First choice partner"></div></article>
+      <article class="t3"><h3>Speed to market.</h3><p>Add or swap providers in weeks, not after a year-long integration.</p>
+        <div class="swap" id="swap"><span>Provider B</span><span>Provider C</span></div><button class="btn small" id="doSwap" type="button">Swap the provider</button></article>
+      <article class="t4"><h3>One secure dashboard.</h3><p>Run every property, provider and payment from one place.</p>
+        <div class="seg" id="metric" role="group" aria-label="Measure"><button type="button" aria-pressed="true">Requests</button><button type="button" aria-pressed="false">Checks stopped</button></div><div id="rows"></div><p class="note">Sample data, today</p></article>
+    </div>
+    <p class="mid"><a class="btn" href="#demo" data-role="Operator">Book an operator demo</a></p>
+  </div>
+</section>
+
+<section class="band sup" id="suppliers">
+  <div class="wrap two">
+    <div class="site" id="site">
+      <canvas id="siteGl" role="img" aria-label="A building named Your CMS with a new Next360 floor on top"></canvas>
+      <button class="btn small" id="crane" type="button" aria-pressed="true">Lift the new floor off</button>
+    </div>
+    <div><p class="eyebrow">For CMS and gaming suppliers</p><h2>Extend your system. Don't replace it.</h2>
+      <p>Next360 sits above your CMS and gives it the payments, intelligence and partner reach to compete with any bundled ecosystem.</p>
+      <ul><li>Keeps your platform</li><li>Adds fintech reach</li><li>Deepens operator data</li></ul>
+      <a class="btn" href="#demo" data-role="Supplier">Talk to us about partnering</a></div>
+  </div>
+</section>
+
+<section class="night" id="demo">
+  <div class="sky" aria-hidden="true"><div class="stars"></div><b class="sun moon"></b></div>
+  <div class="mid"><p class="eyebrow">Connect. Orchestrate. Experience.</p><h2>Control payments. <br>Then run the table.</h2><p>See how Next360 would fit your resort or your system.</p></div>
+  <div class="card">
+    <form id="demoForm" novalidate>
+      <div><label for="fname">Name</label><input id="fname" name="name" autocomplete="name" required><p class="err" id="e-fname"></p></div>
+      <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="err" id="e-email"></p></div>
+      <div><label for="company">Company</label><input id="company" name="company" autocomplete="organization" required><p class="err" id="e-company"></p></div>
+      <fieldset><legend>I am a</legend><div class="seg3"><label><input type="radio" name="role" id="r0" value="Operator" checked><span>Operator</span></label><label><input type="radio" name="role" id="r1" value="Supplier"><span>Supplier</span></label><label><input type="radio" name="role" id="r2" value="Other"><span>Other</span></label></div></fieldset>
+      <button class="btn" type="submit">Book a demo</button>
+      <p class="note">Design preview: this form checks your entries but doesn't send them yet.</p>
+    </form>
+    <div id="done" hidden tabindex="-1"><h3 id="thanks"></h3><p>We'll be in touch to set up your demo.</p><p class="note">Design preview: nothing was sent.</p><button class="btn small ghost" id="again" type="button">Fill it in again</button></div>
+  </div>
+  <canvas class="skyline" id="skyline" aria-hidden="true"></canvas>
+</section>
+</main>
+<footer><div class="wrap">
+  <div class="ft"><div><img src="assets/logo-full-color-reverse.svg" alt="Next360" width="189" height="60"><p>Connect. Orchestrate. Experience.</p></div><nav aria-label="Footer"><a href="#platform">Platform</a><a href="#operators">For operators</a><a href="#suppliers">For suppliers</a><a href="#control">Responsible gaming</a><a href="#demo">Book a demo</a></nav></div>
+  <div class="legal"><p>Next360 is not a processor or a wallet, and never holds funds.</p><p>© 2026 Next360</p></div>
+</div></footer>
+<script src="assets/three.min.js"></script>
+<script src="world.js"></script>
+<script src="scenes.js"></script>
+<script src="site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#demoForm input').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- Return to theme picker -->
+<style>
+.n360-home{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(14,14,16,.82);color:#f4f2ee;border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;transition:transform .3s cubic-bezier(.19,1,.22,1),background .2s}
+.n360-home:hover{background:rgba(14,14,16,.95);transform:translateY(-2px)}
+.n360-home:focus-visible{outline:2px solid #7db7ff;outline-offset:3px}
+.n360-home .n360-home-ar{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f4f2ee;color:#0e0e10;font-size:13px}
+.n360-home .n360-home-n{opacity:.55;font-size:12px}
+body footer:last-of-type{padding-bottom:max(76px,env(safe-area-inset-bottom))!important}
+@media (max-width:600px){.n360-home{padding:0;width:44px;height:44px;justify-content:center;gap:0;font-size:0}.n360-home .n360-home-ar{width:26px;height:26px;font-size:14px}.n360-home .n360-home-n{display:none}}
+@media(min-width:601px){.n360-home{bottom:132px}}@media(max-width:600px){.n360-home{left:auto;right:12px;bottom:150px}}
+@media print{.n360-home{display:none}}
+</style>
+<a class="n360-home" href="../" aria-label="Back to all themes"><span class="n360-home-ar" aria-hidden="true">←</span>All themes<span class="n360-home-n" aria-hidden="true">· 2/5</span></a>
+</body>
+</html>

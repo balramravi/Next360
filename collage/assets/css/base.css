@@ -1,0 +1,119 @@
+/* Next360 website: structure and motion shared by both concepts. Colors and shapes live in d.css and e.css. */
+@font-face{font-family:Outfit;src:url(../fonts/Outfit.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/Inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
+/* Type: h1, h2 48, statement 36, 24, 20, 18, 16, 14. Corners: --rs controls, --rm cards inside cards, --rl cards and panels, --rx page sections, or a full arch.
+   --u is one design pixel at 1440 wide. It scales the art, never small text. */
+:root{--u:min(1.12px,calc(100vw / 1440));--gap:clamp(20px,8.333vw,120px);--ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--t-say:clamp(26px,calc(36*var(--u)),40px);--ink:#0f1f3d;--orange:#ff8a28;--blue:#2563eb;--purple:#b747eb;--mint:#1fb394}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--page);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img,svg,canvas{display:block}img{max-width:100%}
+h1,h2,h3,.of{font-family:Outfit,Inter,sans-serif;font-weight:var(--hw);text-wrap:balance}
+h1{font-size:max(40px,calc(var(--h1)*var(--u)));line-height:1.06;letter-spacing:-.022em}
+h2{font-size:max(32px,calc(var(--h2)*var(--u)));line-height:1.12;letter-spacing:-.02em}
+h3,.h3{font-size:24px;line-height:1.3;letter-spacing:-.01em}
+.h4{font-size:20px;line-height:1.4;letter-spacing:-.005em}
+.small{font-size:16px;line-height:1.55}.label{font-size:16px;line-height:1.5;font-weight:var(--lw)}
+.muted{color:var(--muted)}
+.wrap{width:min(calc(1200*max(1px,var(--u))),100% - 2*var(--gap));margin-inline:auto}
+a{color:inherit}section{position:relative;scroll-margin-top:72px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+a.skip{position:absolute;left:16px;top:-80px;z-index:99;background:#fff;padding:12px 18px;border-radius:8px}a.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:var(--br);font:var(--lw) 16px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .16s var(--ease),background-color .16s ease,box-shadow .16s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{background:#1d4fc4}
+.tag{display:inline-block;padding:6px 14px;border-radius:99px;font-size:16px;line-height:1.5;font-weight:var(--lw)}
+/* photo crops, taken from the Figma image transforms */
+.ph{position:relative;overflow:hidden}.ph img{position:absolute;max-width:none;width:calc(100%/var(--sx,1));height:calc(100%/var(--sy,1));left:calc(-100%*var(--tx,0)/var(--sx,1));top:calc(-100%*var(--ty,0)/var(--sy,1));object-fit:cover}
+
+/* navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .2s ease,box-shadow .2s ease}
+.nav .wrap{display:flex;align-items:center;height:80px;gap:32px}
+.nav .logo{flex:none}.nav .logo img{width:160px;height:auto}
+.nav nav{display:flex;gap:clamp(16px,2.2vw,32px);margin-inline:auto}.nav nav a{text-decoration:none;font-size:16px;font-weight:var(--lw);white-space:nowrap;padding:8px 0;text-underline-offset:8px;text-decoration-thickness:2px}@media (hover:hover) and (pointer:fine){.nav nav a:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}}
+.nav .btn{min-height:48px;padding:0 24px;flex:none}
+
+/* 02 problem */
+.tangle{overflow:visible;width:100%;height:auto}.tangle path{fill:none;stroke-width:2.2;stroke-linecap:round}
+.counts{display:grid;grid-template-columns:repeat(3,1fr)}.counts b{display:block;font-size:max(56px,calc(var(--num)*var(--u)));line-height:1.06;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* 03 lock-in */
+.lockin{z-index:2}.lockin.pinned{height:165vh}.lockin.pinned .pin{position:sticky;top:0;height:100vh;height:100svh}
+
+/* 04 third option */
+.third{overflow:hidden}.third .stage{position:relative;width:calc(1440*var(--u));height:calc(1040*var(--u));margin-inline:auto}
+.third canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.third .core{position:absolute;left:50%;top:calc(var(--cy)*var(--u));transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%}
+.third h2{position:absolute;left:calc(120*var(--u));top:calc(90*var(--u))}
+.third ul{position:absolute;display:grid}.third .sys{left:calc(120*var(--u));top:calc(380*var(--u));row-gap:calc(20*var(--u))}.third .gst{left:calc(1130*var(--u));top:calc(var(--gy)*var(--u));row-gap:calc(28*var(--u))}
+.third li{font-size:clamp(16px,calc(var(--li)*var(--u)),24px);line-height:calc(34*var(--u));white-space:nowrap;justify-self:start}
+.third .copy{position:absolute;left:calc(990*var(--u));top:calc(640*var(--u));width:max(260px,calc(330*var(--u)));display:grid;gap:16px;justify-items:start}
+
+/* 05 integrate once */
+.live{position:relative;display:grid;grid-template-columns:minmax(0,290fr) minmax(32px,72fr) minmax(0,380fr) minmax(32px,72fr) minmax(0,290fr);align-items:center;padding:34px 4%}
+.wire{height:4px;border-radius:2px;background:var(--orange);transform:scaleX(var(--on,1));transform-origin:0 50%;transition:transform .7s var(--ease);position:relative;z-index:0}
+.chan{display:grid;gap:8px;position:relative;z-index:1}.chan li{display:flex;justify-content:space-between;padding:13px 21px}.chan li i{font-style:normal;color:var(--blue);display:grid;justify-items:end}.chan i span{grid-area:1/1}.chan i span:first-child{opacity:0;color:var(--muted)}
+.chan .hub{display:grid;place-items:center;padding:0;height:132px;border-radius:66px}.hub img{width:58%;max-width:226px}
+.card dl div{display:flex;justify-content:space-between;gap:8px;padding-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.steps button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;transition:border-color .4s,opacity .4s}.steps button:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+.js .live[data-p="0"]{--on:0}.js .live .chan i span,.js .live .gc dl div,.js .live .ok{transition:opacity .45s,transform .45s var(--ease)}
+.js .live:not([data-p="0"]) .wire{--on:1}.js .live[data-p="1"] .w2,.js .live[data-p="2"] .w2{--on:0}.js .live[data-p="1"] .w1,.js .live[data-p="2"] .w1{--on:1}
+.js .live .chan i span:first-child{transform:translateY(-10px)}.js .live[data-p="0"] .chan i span:last-child,.js .live[data-p="1"] .chan i span:last-child{opacity:0;transform:translateY(10px)}.js .live[data-p="0"] .chan i span:first-child,.js .live[data-p="1"] .chan i span:first-child{opacity:1;transform:none}.js .live[data-p="0"] .ok{opacity:0;transform:scale(.9)}
+.js .live[data-p="2"] .chan li:nth-child(1) i span{transition-delay:0.05s}.js .live[data-p="2"] .chan li:nth-child(2) i span{transition-delay:0.2s}.js .live[data-p="2"] .chan li:nth-child(3) i span{transition-delay:0.35s}.js .live[data-p="2"] .chan li:nth-child(5) i span{transition-delay:0.5s}.js .live[data-p="2"] .chan li:nth-child(6) i span{transition-delay:0.65s}.js .live[data-p="2"] .chan li:nth-child(7) i span{transition-delay:0.8s}
+.js .live:not([data-p="3"]) .gc dl div{opacity:.12}.js .live[data-p="3"] .gc dl div:nth-child(2){transition-delay:.2s}.js .live[data-p="3"] .gc dl div:nth-child(3){transition-delay:.4s}
+.js .live[data-p="1"] .hub{animation:hub .9s var(--ease)}@keyframes hub{40%{transform:scale(1.045)}}
+
+/* 06 control */
+.rec li{display:flex;align-items:center;gap:14px;padding:15px 0;transition:opacity .2s ease}.rec li+li{border-top:1px solid var(--line)}
+.rec li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none}.rec li.rg::before{width:18px;height:18px;margin-inline:-4px;background:var(--orange)}
+.rec li span{margin-left:auto;white-space:nowrap}.rec li span{transition:opacity .2s ease}
+.js .rec.arm li:not(.clear){opacity:.38}.js .rec.arm li:not(.clear) span{opacity:0}
+
+/* 07 operators */
+.ophead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.bento>div{display:flex;flex-direction:column;gap:16px}
+.t{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:20px;padding:28px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:14%;column-gap:5%;align-items:end;height:170px;width:100%}.bars i{height:calc(var(--h)*1%);background:var(--blue);transform-origin:50% 100%}.bars i.o{background:var(--orange)}
+.bento .ph{flex:1 0 auto}
+
+/* 08 suppliers */
+.sup{display:grid;grid-template-columns:560fr 560fr;gap:clamp(32px,5.5vw,80px);align-items:center}
+.stack{position:relative}.layer{display:grid;place-items:center;position:relative;z-index:2;will-change:transform}.layer img{width:50%}.cms{display:grid;place-items:center}
+.ben li{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-top:1px solid var(--line2)}.ben svg{width:36px;height:36px;border-radius:50%;padding:9px;background:var(--tick);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* 09 close */
+.close{overflow:hidden}.close .bg{position:absolute;inset:0;overflow:hidden}.close .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel{position:relative;width:min(600px,100%);padding:clamp(24px,3.4vw,48px);display:grid;gap:20px;justify-items:start}
+.f{display:grid;gap:6px;width:100%}.f label{font-size:16px;font-weight:var(--lw)}.f input,.f select{width:100%;height:50px;padding:0 14px;font:400 16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid #7c879b;border-radius:var(--rs);transition:border-color .2s,box-shadow .2s}.f input:focus,.f select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.f input:user-invalid,.f select:user-invalid{border-color:#c0262d}.note{min-height:26px}
+
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 28px}footer .logo img{width:160px}footer ul{display:flex;flex-wrap:wrap;gap:8px 28px}footer a{text-decoration:none}footer li a:hover{text-decoration:underline;text-underline-offset:4px}
+.pause{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--ink);box-shadow:0 4px 18px rgba(15,31,61,.18);cursor:pointer;display:grid;place-items:center}.pause svg{width:16px;height:16px;fill:currentColor}.pause .pl{display:none}.pause[aria-pressed=true] .pl{display:block}.pause[aria-pressed=true] .pa{display:none}
+
+/* reveals: elements are visible without JavaScript */
+.line,.line>span{display:block}
+/* 02: the eight lines are one object, so they draw together */
+.js .tangle :is(.a,.b){stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--ease)}.js .tangle .b{transition-delay:.3s}.js .tangle.in :is(.a,.b){stroke-dashoffset:0}
+
+@media (max-width:1100px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+@media (max-width:820px){
+ .steps,.counts,.bento,.sup{grid-template-columns:minmax(0,1fr)}
+ .third .stage{width:auto;height:auto;padding:88px 20px 72px;display:grid;gap:28px}.third .stage>*{position:static!important;transform:none!important}.third .stage>canvas{position:absolute!important}
+ .third .stage ul{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.third .stage li{font-size:16px;line-height:24px;padding:7px 14px;border-radius:99px;background:var(--pill)}
+ .third .core{justify-self:center;margin:110px 0}.third .copy{width:auto!important}
+ .live{grid-template-columns:minmax(0,1fr);padding:28px 20px}.wire{width:4px;height:28px;justify-self:center;transform:scaleY(var(--on,1));transform-origin:50% 0}
+ .bento .ph{min-height:300px}.btn{width:100%}.nav .btn{width:auto;min-height:44px;padding:0 18px}.nav .logo img{width:128px}.nav .wrap{height:72px}
+}
+/* reduced motion: nothing travels, but color and opacity changes still fade */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color,border-color,fill!important;transition-duration:.2s!important;transition-delay:0s!important}.pause{display:none}}
+/* hero: the guest arrives first, then the places around the guest close in together. Text never moves. */
+.js [data-t]{opacity:0;transform:var(--from,none);transition:opacity .5s var(--ease) 80ms,transform .5s var(--ease) 80ms}.js .guest[data-t]{transition-duration:.6s;transition-delay:0s}.js .in>[data-t]{opacity:1;transform:none}
+/* padlock closes when the two layers meet */
+.padlock{position:absolute;z-index:2;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;translate:-50% -50%}.padlock svg{width:34px;overflow:visible}.padlock rect{fill:currentColor}.sh{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+.js .sh{transform:translateY(-6px) rotate(-14deg);transform-origin:22px 15px;transition:transform .2s var(--ease)}.js .done .sh{transform:none}
+
+/* 03 lock-in: two vendors close on what is yours. --k runs from 1 (open) to 0 (locked) */
+.lk{--k:max(0,calc(1 - var(--p,1)*1.25))}.lk h2{margin:0}.lk .label,.half p:first-child,.tot p:first-child{line-height:1.4}
+
+/* the shorter lock-in block sits in the middle of its screen while it is pinned */
+.lockin.pinned .lk{min-height:100%;display:grid;align-content:center}.lockin.pinned :is(.pin,.slab)>.lk{height:100%}

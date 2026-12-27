@@ -1,0 +1,59 @@
+/* E · The Quiet Layer: flat tints of the five logo colors, morning light. 50 = 7%, 100 = 16%, 200 = 30% on white */
+:root{--n50:#eeeff1;--n100:#d9dbe0;--n200:#b7bcc5;--o50:#fff7f0;--o100:#ffecdd;--o200:#ffdcbe;--p50:#faf2fe;--p100:#f3e2fc;--p200:#e9c8f9;--b50:#f0f4fe;--b100:#dce6fc;--b200:#bed0f9;--m50:#effaf8;--m100:#dbf3ee;--m200:#bce8df;--muted:#4d596f;--page:#fff;--line:var(--n100);--hw:500;--lw:500;--h1:64;--h2:48;--num:76;--rs:12px;--rm:20px;--rl:32px;--rx:clamp(28px,3.4vw,48px);--br:var(--rs);--field:#fff;--pill:rgba(255,255,255,.7);--cy:520;--gy:342;--li:18;--sh:0 18px 44px -8px rgba(15,31,61,.1),0 2px 6px rgba(15,31,61,.05);}
+.lead{font-size:18px;line-height:1.55;color:var(--muted)}h2{line-height:1.13}.btn{min-height:54px;padding:0 24px}
+.nav nav{margin-left:8px;margin-right:auto}.nav.on{background:#fff;box-shadow:0 1px 0 var(--line)}.white{background:var(--blue);color:#fff}.white:hover{background:#1d4fc4}.ghost{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(15,31,61,.08)}.ghost:hover{box-shadow:var(--sh)}
+.hero{padding:calc(max(104px,120*var(--u))) 0 72px;overflow:clip}
+.hgrid{position:relative;display:grid;grid-template-columns:1fr calc(580*var(--u));align-items:center}.hero .copy .lead{margin:24px 0 32px;max-width:430px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+/* the logo's shape: the guest in the middle, the four places in the logo's order. One photo, four words. */
+.tiles{position:relative;width:calc(580*var(--u));height:calc(580*var(--u))}.tiles>*{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+.place{--a:calc(94*var(--u));--c:calc(21.5*var(--u));display:grid;place-items:center;font-size:clamp(18px,calc(24*var(--u)),26px);line-height:1.2}
+/* each shape is the logo arm's outline and proportions, filled in */
+.cage{--x:196;--y:0;--w:188;--h:152;--from:translateY(-16px);padding-bottom:calc(12*var(--u));background:var(--orange);border-radius:var(--c) var(--c) var(--a) var(--a)}
+.app{--x:196;--y:428;--w:188;--h:152;--from:translateY(16px);padding-top:calc(12*var(--u));background:var(--blue);color:#fff;border-radius:var(--a) var(--a) var(--c) var(--c)}
+.hotel{--x:0;--y:196;--w:152;--h:188;--from:translateX(-16px);padding-right:calc(12*var(--u));background:var(--purple);color:#fff;border-radius:var(--c) var(--a) var(--a) var(--c)}
+.dining{--x:428;--y:196;--w:152;--h:188;--from:translateX(16px);padding-left:calc(12*var(--u));background:var(--mint);border-radius:var(--a) var(--c) var(--c) var(--a)}
+.guest{--x:160;--y:160;--w:260;--h:260;--from:scale(.96);--sx:.28;--sy:.42;--tx:.593;--ty:.2;border-radius:50%}.guest img{filter:brightness(1.12) contrast(.92) saturate(.95)}
+.problem{padding:100px 0 110px;overflow:clip}.tw{width:min(calc(1200*max(1px,var(--u))),100% - 2*var(--gap));margin-inline:auto;display:grid;grid-template-columns:700fr 500fr;row-gap:60px}.tw .lead{padding-top:12px}.tw .tangle{grid-column:1/-1}.tangle text{font:400 18px Inter;fill:var(--ink)}.tangle .b{opacity:.38}.tangle .wall{fill:rgba(255,255,255,.86);stroke:#fff;filter:drop-shadow(0 12px 22px rgba(15,31,61,.16))}
+.counts{gap:24px;margin-top:80px}.counts li{height:232px;border-radius:40px;padding:46px 34px;background:var(--n50);}.counts li:nth-child(1){margin-top:24px}.counts li:nth-child(2){background:var(--p100);}.counts li:nth-child(3){background:var(--p100);margin-top:12px;}.counts li span{font:400 20px/1.5 Inter}.counts li b{margin-bottom:14px}
+.lockin{padding:0 12px}.lockin .pin{padding:12px 0}.lockin .slab{background:var(--n50);border-radius:var(--rx);height:100%;overflow:hidden}
+.third{margin:24px 12px 12px;border-radius:var(--rx);background:var(--p50)}.third .core{width:calc(224*var(--u));height:calc(224*var(--u));background:#fff;box-shadow:var(--sh)}.core img{width:55%}.third .copy{top:calc(690*var(--u))}
+.once{padding:120px 0}.ohead{display:grid;grid-template-columns:700fr 500fr;margin-bottom:64px}.ohead .lead{padding-top:12px}.live{border-radius:48px;overflow:hidden;background:var(--n50)}.live .card{background:#fff;border-radius:28px;padding:24px;box-shadow:var(--sh);position:relative;z-index:1}.chan li{background:rgba(255,255,255,.8);border-radius:18px;padding:14px 22px}.chan .hub{border-radius:62px;background:#fff;box-shadow:var(--sh);height:124px;position:relative;z-index:1}.ok{background:var(--m100);margin-top:12px}
+.steps{margin-top:64px}.steps button{padding:0 0 4px 24px;border-left:3px solid var(--line)}.steps button[aria-current=step]{border-color:var(--blue)}
+.control{margin:0 12px;padding:104px 0 100px;background:var(--b50);border-radius:var(--rx)}.control h2{margin-bottom:64px}.cgrid{display:grid;grid-template-columns:640fr 460fr;gap:100px;align-items:start}.rec{background:#fff;border-radius:var(--rl);padding:24px 36px;box-shadow:var(--sh)}.rec li{font:400 clamp(17px,calc(20*var(--u)),22px)/1.5 Inter;padding:17px 0}.rec li span{font-size:16px;color:var(--muted)}.rec .rg span{background:var(--m100);color:var(--ink);font-weight:500;padding:5px 13px;border-radius:99px;margin-block:-5px}
+.built{display:grid;gap:40px;padding-top:12px}
+.ops{padding:120px 0 130px}.bento{margin-top:56px}.t{border-radius:var(--rl);padding:30px}.t .tag{background:rgba(15,31,61,.08)}.t1{background:var(--p100);min-height:340px}.t2{background:var(--n50);min-height:440px;justify-content:flex-start}.t3{background:var(--m100);min-height:334px}.t4{background:var(--p100);min-height:400px}.bars{margin-top:auto}.bars i{border-radius:17px 17px 4px 4px;opacity:calc(.3 + var(--i)*.08)}.bars i.o{opacity:1}.t2 .small{margin-top:-8px}
+.p1{border-radius:195px 195px var(--rl) var(--rl);min-height:434px;--sx:.6;--tx:.27}.p2{border-radius:var(--rl) var(--rl) 187px 187px;min-height:374px;--sx:.489;--sy:.7;--tx:.51;--ty:.3}
+.suppliers{margin:0 12px;padding:120px 0;background:var(--m50);border-radius:var(--rx);--line2:rgba(15,31,61,.16);--tick:#fff}.layer{height:290px;border-radius:145px 145px var(--rl) var(--rl);background:#fff;box-shadow:var(--sh)}.cms{height:404px;margin-top:-64px;padding-top:40px;border-radius:var(--rl) var(--rl) 202px 202px;background:var(--m200)}.suppliers .lead{margin:24px 0 32px}.ben{margin-bottom:28px}
+.close{margin:24px 12px 0;padding:98px 0;border-radius:var(--rx)}.panel{background:#fff;border-radius:var(--rl);box-shadow:var(--sh)}
+footer{padding:60px 0 56px;color:var(--muted)}.legal{border-top:1px solid var(--line);margin-top:44px;padding-top:28px}
+@media (max-width:1000px){.cgrid {grid-template-columns:minmax(0,1fr);gap:40px}.hgrid{grid-template-columns:1fr}.tiles{--u:min(1px,calc((100vw - 40px)/580));margin:48px auto 0}}
+@media (max-width:820px){.tw,.ohead{grid-template-columns:minmax(0,1fr);gap:24px}.problem,.once,.control,.ops,.suppliers{padding:80px 0}.tw .tangle{width:552px;max-width:none}.tangle text{font-size:33px;letter-spacing:-.03em}.counts{margin-top:40px}.counts li,.counts li:nth-child(n){margin-top:0;height:auto;padding:28px}.third .core{width:132px;height:132px}.third .stage::before{display:none}.live{border-radius:32px}.rec{padding:14px 18px;border-radius:26px}.layer{height:170px;border-radius:85px 85px var(--rl) var(--rl)}.cms{height:230px;border-radius:var(--rl) var(--rl) 115px 115px}.close{padding:260px 0 14px}.close .wrap{width:calc(100% - 28px)}}
+@media (min-width:1001px){.hero h1{white-space:nowrap;position:relative;z-index:1}}
+@media (max-width:1000px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* 03 the sum: two halves meet, and the total below locks them into one block */
+.lockin .lk{padding:clamp(76px,12vh,112px) 0 clamp(56px,9vh,96px)}
+.sum{--r:calc(120*var(--u));position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:clamp(32px,6.5vh,64px)}.half,.tot{padding:calc(44*var(--u)) calc(56*var(--u))}.half{min-height:calc(236*var(--u));border-radius:var(--rs)}.half .of{font-size:calc(38*var(--u));line-height:1.24;letter-spacing:-.015em;margin-top:10px;max-width:12em}
+.ha{background:var(--n200);border-top-left-radius:var(--r);translate:calc(var(--k)*-44px) calc(var(--k)*-10px)}.hb{background:var(--n100);border-top-right-radius:var(--r);translate:calc(var(--k)*44px) calc(var(--k)*-10px)}
+.tot{grid-column:1/-1;border-radius:var(--rs) var(--rs) var(--r) var(--r);background:var(--ink);color:#fff;text-align:center;translate:0 calc(var(--k)*52px)}
+.sum .padlock{left:50%;top:calc(236*var(--u) + 2px);background:#fff;box-shadow:var(--sh);color:var(--ink)}
+@media (max-width:820px){.sum{--r:56px;margin-top:28px}.half,.tot{padding:26px 16px 48px 20px}.hb{padding-left:16px}.half{min-height:200px}.half .of{font-size:20px}.half p:first-child,.tot p:first-child{font-size:16px}.tot{padding:50px 20px 36px}.sum .padlock{top:202px}.ha{translate:calc(var(--k)*-10px)}.hb{translate:calc(var(--k)*10px)}}
+@media (min-width:821px){.sum{--hh:clamp(180px,26vh,calc(240*var(--u)))}.half{min-height:var(--hh)}.sum .padlock{top:calc(var(--hh) + 2px)}.half .of{font-size:calc(36*var(--u))}.tot{padding-block:56px 44px}}
+
+/* 02 the gap: eight connections stop short of an empty circle */
+.problem .tangle.tall{display:none}.tangle .end{fill:var(--page);stroke-width:2.5}.tangle .none circle{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 9;stroke-linecap:round}.tangle .none text{text-anchor:middle}.tangle .zero{font:500 104px Outfit;letter-spacing:-.02em}.tangle .none .zero{dominant-baseline:auto}.tangle .cap{font-size:18px;fill:var(--muted)}
+.js .tangle :is(.end,.none){opacity:0;transition:opacity .3s ease .56s}.js .tangle.in :is(.end,.none){opacity:1}
+.problem .state{margin-top:64px;color:var(--ink)}
+@media (max-width:1000px){.tangle.wide text{font-size:22px}.tangle.wide .cap{font-size:22px}.tangle.wide .zero{font-size:104px}}
+@media (max-width:820px){.problem .tangle.wide{display:none}.problem .tangle.tall{display:block;width:100%;max-width:440px;margin-top:12px}.tangle.tall text{font-size:17px;letter-spacing:0}.tangle.tall .zero{font-size:60px}.tangle.tall .cap{font-size:16px}.problem .state{margin-top:36px}}
+
+
+/* tinted sections are inset 12px; their content still lines up with the page margin */
+@media (min-width:821px){:is(.lockin,.control,.suppliers,.close) .wrap{width:min(calc(1200*max(1px,var(--u))),100% + 24px - 2*var(--gap));margin-inline:calc(50% - min(600*max(1px,var(--u)),50% + 12px - var(--gap)))}.third .stage{margin-left:calc(50% - 720*var(--u))}}
+
+/* ---- Round 8. Sections 04 to 08 are shared with D, in sections.css ---- */
+:is(.hero .copy,.tw) .lead{text-wrap:balance}.tw .lead b{display:block;color:var(--ink);font-weight:600}
+/* 03 one sentence beside the headline, and the total spells out the cost */
+.lhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px}.lhead .lead{max-width:470px}
+.tot dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}.tot dd{color:#c9d2e3;line-height:1.5;margin-top:2px}
+@media (max-width:820px){.tot dl{grid-template-columns:minmax(0,1fr);gap:14px}}
